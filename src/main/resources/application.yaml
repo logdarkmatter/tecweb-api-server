@@ -1,0 +1,59 @@
+spring:
+  application:
+    name: Tecweb-API-Server
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: Hikari
+      maximum-pool-size: 10
+      minimum-idle: 2
+      idle-timeout: 30000
+      connection-timeout: 20000
+      max-lifetime: 1800000
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+    ignoreMigrationPatterns: "*:missing"
+
+server:
+  port: 8080
+  servlet:
+    session:
+      timeout: 30
+
+security:
+  jwt:
+    secret-key: BG85AS4J79lgl5nELpNy2+3swRW3F1rcIP0ohH8vgec=
+    expiration-time: 3600000
+    refresh-expiration-time: 604800000
+    issuer: tecweb-app
+
+logging:
+  pattern:
+    console: "%d %-5level %logger : %msg%n"
+  level:
+    org.springframework: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    org.flywaydb: INFO
+    org.springframework.validation: DEBUG
+    org.springframework.web.bind.annotation: DEBUG
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui/index.html

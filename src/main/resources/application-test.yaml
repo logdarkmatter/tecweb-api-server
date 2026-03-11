@@ -1,0 +1,12 @@
+spring:
+  config:
+    activate:
+      on-profile: test
+
+  datasource:
+    url: jdbc:postgresql://db:5432/tecweb
+    username: postgres
+    password: admin
+
+cors:
+  allowed-origins: "http://nginx:80"

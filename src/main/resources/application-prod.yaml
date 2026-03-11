@@ -1,0 +1,15 @@
+spring:
+  config:
+    activate:
+      on-profile: production
+
+  datasource:
+    url: jdbc:postgresql://db:5432/tecweb
+    username: postgres
+    password: admin
+
+  flyway:
+    validate-on-migrate: false
+
+cors:
+  allowed-origins: "*"

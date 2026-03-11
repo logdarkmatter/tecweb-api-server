@@ -1,0 +1,12 @@
+spring:
+  config:
+    activate:
+      on-profile: development
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/tecweb
+    username: postgres
+    password: admin
+
+cors:
+  allowed-origins: "http://localhost:4200"
