@@ -8,7 +8,6 @@ public class PublicRoutes {
     public static final String[] AUTH_WHITELIST = {
             "/api/auth/login",
             "/api/auth/refresh",
-            "/api/auth/authenticated",
             "/api/user/register",
             "/api/configs/all",
             "/api/institution/all"
